@@ -40,40 +40,34 @@ struct ActiveRunView: View {
             }
 
             ScrollView {
-                VStack(spacing: 20) {
-                    // Timer
-                    VStack(spacing: 4) {
-                        Text(vm.formattedElapsed)
-                            .font(.system(size: 72, weight: .black, design: .rounded))
-                            .foregroundColor(.white)
-                            .monospacedDigit()
-                        Text("Duration")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                            .textCase(.uppercase)
-                            .tracking(1.5)
-                    }
-                    .padding(.top, 8)
+                VStack(spacing: 16) {
+                    // Timer — scales from 72pt down to ~33pt for h:mm:ss values
+                    DurationDisplay(value: vm.formattedElapsed)
+                        .padding(.top, 8)
 
-                    // Distance + Pace row
-                    HStack(spacing: 16) {
-                        LargeMetricCard(
+                    // Distance + Avg Pace — equal-width cards, each value scales independently
+                    HStack(alignment: .top, spacing: 12) {
+                        RunMetricCard(
                             title: "Distance",
                             value: vm.formattedDistance(unit: appState.unitPreference),
-                            unit: appState.unitPreference.abbreviation
+                            unit: appState.unitPreference.abbreviation,
+                            maxFontSize: 44
                         )
-                        LargeMetricCard(
+                        RunMetricCard(
                             title: "Avg Pace",
                             value: vm.formattedPace(seconds: vm.averagePace, unit: appState.unitPreference),
-                            unit: "/ \(appState.unitPreference.abbreviation)"
+                            unit: "/ \(appState.unitPreference.abbreviation)",
+                            maxFontSize: 44
                         )
                     }
 
-                    // Current pace
-                    MetricCard(
+                    // Current pace — full-width, same scaling rules
+                    RunMetricCard(
                         title: "Current Pace",
                         value: vm.formattedPace(seconds: vm.currentPace, unit: appState.unitPreference),
-                        subtitle: "per \(appState.unitPreference.abbreviation)"
+                        unit: "/ \(appState.unitPreference.abbreviation)",
+                        maxFontSize: 40,
+                        minimumScaleFactor: 0.32
                     )
 
                     // Controls
