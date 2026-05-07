@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -43,6 +43,7 @@
 		EB06476D4E6A97C3C9C7A69F /* RuntymeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 734F832860D4BD26656B9FA2 /* RuntymeApp.swift */; };
 		F0EC062323AED4B0EF2B97D8 /* LeaderboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6FCBCA75D10DD786C9B2828 /* LeaderboardViewModel.swift */; };
 		F400A93C0AA99165A1ED8F88 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6F9277D3A69D47D28624429 /* HomeViewModel.swift */; };
+		F5EFF9DE1417F5B1005C5689 /* RunMilestoneManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E93FF34F1AF4532BE39C88 /* RunMilestoneManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -74,13 +75,14 @@
 		A91DA637CFE0E25B875BDB44 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		BA83A95FDA9C69C3D5EB0BC2 /* RunSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunSummaryView.swift; sourceTree = "<group>"; };
 		C6EE6676A2FC3120FEE56CC2 /* RunHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunHistoryView.swift; sourceTree = "<group>"; };
-		CBCE19656BCB122A4E653AF0 /* Runtyme.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Runtyme.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CBCE19656BCB122A4E653AF0 /* Runtyme.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Runtyme.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CC9100DE5D6F8E90D1473D24 /* RouteMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteMapView.swift; sourceTree = "<group>"; };
 		D5D28D2B11A1D9A2A96FF682 /* MetricCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricCard.swift; sourceTree = "<group>"; };
 		E4C7AD4C344A358CC668600F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E6F9277D3A69D47D28624429 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		EFA026AB12A315A84492CC6D /* RunTrackingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunTrackingService.swift; sourceTree = "<group>"; };
 		EFA88CFF2CFDBD2A15687D13 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		F6E93FF34F1AF4532BE39C88 /* RunMilestoneManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunMilestoneManager.swift; sourceTree = "<group>"; };
 		FA14155C44639210D2DB527A /* Runtyme.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runtyme.entitlements; sourceTree = "<group>"; };
 		FAB373CB0DD9B5C6B700E947 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		FE6A62E969D9134CC56132D3 /* RunSummaryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunSummaryViewModel.swift; sourceTree = "<group>"; };
@@ -121,6 +123,7 @@
 				340178A647F14C3ECA9F7534 /* LeaderboardProvider.swift */,
 				85464DEBCD9F31DE9A9EBF8F /* LocationManager.swift */,
 				638FB7B1C9027CFC781E0BF7 /* PersistenceManager.swift */,
+				F6E93FF34F1AF4532BE39C88 /* RunMilestoneManager.swift */,
 				EFA026AB12A315A84492CC6D /* RunTrackingService.swift */,
 			);
 			path = Services;
@@ -304,6 +307,7 @@
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					87E34F76B2C4035FAA18DC25 = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -369,6 +373,7 @@
 				1DD8BC19585CAB339393F1B9 /* RunDetailViewModel.swift in Sources */,
 				E7B997D315C619BD76152173 /* RunHistoryView.swift in Sources */,
 				C18B51BB889D3CB8D36D8A87 /* RunHistoryViewModel.swift in Sources */,
+				F5EFF9DE1417F5B1005C5689 /* RunMilestoneManager.swift in Sources */,
 				B7967E9BA7E9A0A646F5A5B4 /* RunSummaryView.swift in Sources */,
 				4C6D350319D1DF2897A5914B /* RunSummaryViewModel.swift in Sources */,
 				54EADBD8C2405A8894C66BB8 /* RunTrackingService.swift in Sources */,
@@ -388,14 +393,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runtyme/Runtyme.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = HDJ94J4WN7;
 				INFOPLIST_FILE = Runtyme/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ryangarvey.runtyme;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -407,14 +410,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Runtyme/Runtyme.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = HDJ94J4WN7;
 				INFOPLIST_FILE = Runtyme/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ryangarvey.runtyme;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

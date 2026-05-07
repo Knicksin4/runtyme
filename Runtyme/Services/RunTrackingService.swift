@@ -114,6 +114,11 @@ class RunTrackingService: ObservableObject {
             if distanceMeters > 0 {
                 averagePaceSecondsPerKm = elapsedSeconds / (distanceMeters / 1000.0)
             }
+
+            RunMilestoneManager.shared.update(
+                totalDistanceMeters: distanceMeters,
+                elapsedSeconds: elapsedSeconds
+            )
         }
 
         routePoints.append(point)
@@ -145,5 +150,6 @@ class RunTrackingService: ObservableObject {
         lastLocation = nil
         recentDistances = []
         recentTimes = []
+        RunMilestoneManager.shared.reset()
     }
 }

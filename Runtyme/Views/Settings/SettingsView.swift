@@ -84,6 +84,40 @@ struct SettingsView: View {
                         Text("About")
                             .foregroundColor(.secondary)
                     }
+
+                    #if DEBUG
+                    // ── Developer ──────────────────────────────────────────────
+                    // Visible in DEBUG builds only. Lets you toggle the milestone
+                    // trigger distance between 1.0 mi (production) and 0.05 mi
+                    // (~80 m, for on-device testing without running a full mile).
+                    // You can also set RunMilestoneManager.compileTimeTestingOverride
+                    // = true in code to force testing mode regardless of this toggle.
+                    // ─────────────────────────────────────────────────────────────
+                    Section {
+                        Toggle(isOn: $vm.milestoneTestingEnabled) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Short Milestone Distance")
+                                Text("Fires every 0.05 mi instead of 1.0 mi")
+                                    .font(.caption)
+                                    .foregroundColor(.secondary)
+                            }
+                        }
+                        .tint(.orange)
+                        .listRowBackground(Color(.systemGray6))
+
+                        HStack {
+                            Text("Active milestone")
+                            Spacer()
+                            Text(vm.milestoneDistanceLabel)
+                                .foregroundColor(.orange)
+                                .font(.subheadline)
+                        }
+                        .listRowBackground(Color(.systemGray6))
+                    } header: {
+                        Text("Developer")
+                            .foregroundColor(.secondary)
+                    }
+                    #endif
                 }
                 .scrollContentBackground(.hidden)
                 .background(Color.black)
